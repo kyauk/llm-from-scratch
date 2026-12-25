@@ -16,4 +16,6 @@ class TransformerConfig:
     # general params
     bias: bool = False
     dropout: float = 0.0
+    eps: float=1e-6
+    n_layers: int=8
     
