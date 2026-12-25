@@ -145,7 +145,6 @@ class TransformerLM(nn.Module):
 
     def __init__(self, config: TransformerConfig):
         super().__init__()
-        nn.init.normal_(self.token_embedding.weight, mean=0.0, std=0.02)
         self.config = config
         d_h = config.d_model // config.n_heads
         # precompute RoPE tables 
@@ -153,6 +152,7 @@ class TransformerLM(nn.Module):
         self.register_buffer("cos", cos, persistent=False)
         self.register_buffer("sin", sin, persistent=False)
         self.token_embedding = nn.Embedding(config.vocab_size, config.d_model)
+        nn.init.normal_(self.token_embedding.weight, mean=0.0, std=0.02)
         self.layers = nn.ModuleList([TransformerBlock(config) for _ in range(config.n_layers)])
         self.norm = RMSNorm(config.d_model, config)
         self.LMHead = nn.Linear(config.d_model, config.vocab_size, bias=False)
