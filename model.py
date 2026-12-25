@@ -145,6 +145,7 @@ class TransformerLM(nn.Module):
 
     def __init__(self, config: TransformerConfig):
         super().__init__()
+        nn.init.normal_(self.token_embedding.weight, mean=0.0, std=0.02)
         self.config = config
         d_h = config.d_model // config.n_heads
         # precompute RoPE tables 

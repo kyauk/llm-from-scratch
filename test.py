@@ -110,9 +110,11 @@ class TransformerTests(unittest.TestCase):
         loss.backward()
         for name, param in model.named_parameters():
             with self.subTest(parameter=name):
-                self.assertIsNotNone(param.grad)
-                self.assertTrue(torch.isfinite(param.grad).all())
-                self.assertTrue(param.grad.any())
+                grad = param.grad
+                if grad is None:
+                    self.fail(f"No gradient for {name}")
+                self.assertTrue(torch.isfinite(grad).all())
+                self.assertTrue(grad.any())
 
 
 if __name__ == "__main__":
